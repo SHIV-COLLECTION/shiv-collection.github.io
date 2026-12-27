@@ -65,7 +65,7 @@
     .pill-btn { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
     .pill-btn.gold { background: linear-gradient(135deg, #B88B3E, #946A24); color: #fff; border-color: transparent; font-weight: 600; box-shadow: 0 4px 14px rgba(166, 124, 55, 0.28); }
     .container { max-width: 1040px; margin: 0 auto; padding: 16px; }
-    .festival-banner { background: linear-gradient(135deg, #FFF9EC, #F4E7CC); border: 1px solid #E5D1A8; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 600; color: #6B4A14; display: none; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+    .festival-banner { background: linear-gradient(135deg, #FFF9EC, #F4E7CC); border: 1px solid #E5D1A8; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 600; color: #6B4A14; display: none; justify-content: space-between; align-items: center; gap: 10px; box-shadow: var(--shadow-sm); }
     .search-wrap { position: relative; margin-bottom: 12px; }
     .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
     .search-box { width: 100%; padding: 13px 16px 13px 42px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 14px; outline: none; font-family: inherit; box-shadow: var(--shadow-sm); }
@@ -108,7 +108,7 @@
     @media (min-width: 640px) { .modal { border-radius: 26px; } }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-head h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 700; }
-    .close-btn { border: none; background: var(--surface-soft); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; display: grid; place-items: center; }
+    .close-btn { border: none; background: var(--surface-soft); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; display: grid; place-items: center; flex-shrink: 0; }
 
     .thumbs-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .thumb-item { width: 58px; height: 72px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--border); cursor: pointer; flex-shrink: 0; }
@@ -179,60 +179,16 @@
       Khempura Choraha, Glass Factory, Udaipur, Rajasthan
     </footer>
   </main>
-  <div id="zoomModal" onclick="if(event.target===this) closeZoom()">
-    <div class="zoom-stage"><img id="zoomImg" src="" alt="Zoom Preview" onclick="toggleZoomScale()" /></div>
-    <div class="zoom-controls">
-      <button class="pill-btn gold" id="zoomToggleBtn" onclick="toggleZoomScale()">Zoom 2x</button>
-      <button class="pill-btn" onclick="closeZoom()">Close ✕</button>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="orderModal">
-    <div class="modal">
-      <div class="modal-head"><h3>Place Order</h3><button class="close-btn" onclick="closeModal('orderModal')">×</button></div>
-      <div class="order-summary-box" id="orderSummaryText"></div>
-      <div class="order-opt" onclick="sendOrder('whatsapp')"><div>WhatsApp Order<small>Instant chat par order bhejein</small></div><span>→</span></div>
-      <div class="order-opt" onclick="sendOrder('instagram')"><div>Instagram DM<small>Order auto-copy hokar DM khulega</small></div><span>→</span></div>
-      <div class="order-opt" onclick="sendOrder('email')"><div>Email Order (Gmail)<small>Seedha Gmail compose khulega</small></div><span>→</span></div>
-      <div class="order-opt" onclick="copyOrderOnly()"><div>Copy Order Details<small>Manually paste karne ke liye</small></div><span>📋</span></div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="detailModal"><div class="modal" id="detailContent"></div></div>
-  <div class="modal-bg" id="bagModal"><div class="modal"><div class="modal-head"><h3>Your Bag</h3><button class="close-btn" onclick="closeModal('bagModal')">×</button></div><div id="bagContent"></div></div></div>
-  <div class="modal-bg" id="wishModal"><div class="modal"><div class="modal-head"><h3>Saved Wishlist</h3><button class="close-btn" onclick="closeModal('wishModal')">×</button></div><div id="wishContent"></div></div></div>
-
-  <div class="modal-bg" id="pinModal">
-    <div class="modal">
-      <div class="modal-head"><h3>Owner Access</h3><button class="close-btn" onclick="closeModal('pinModal')">×</button></div>
-      <div class="field"><label>Enter PIN</label><input type="password" id="pinInput" placeholder="Default: 1234" inputmode="numeric" /></div>
-      <button class="btn gold" style="width:100%;padding:12px;" onclick="verifyPin()">Unlock Admin</button>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="adminModal">
-    <div class="modal">
-      <div class="modal-head"><h3>Owner Admin Panel</h3><button class="close-btn" onclick="closeModal('adminModal')">×</button></div>
-      <div class="admin-tab-row">
-        <button class="pill-btn gold" onclick="switchAdminTab('prod')">+ Product</button>
-        <button class="pill-btn" onclick="switchAdminTab('cat')">Categories</button>
-        <button class="pill-btn" onclick="switchAdminTab('set')">Settings / Live Sync</button>
-      </div>
-      <div id="adminBody"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
   <script>
     const DEFAULT_CATEGORIES = ['All', 'Men', 'Women', 'Kids', 'Sarees', 'Shirts', 'Tops', 'Jeans'];
-    const DEFAULT_SETTINGS = { whatsapp: '9950615757', instagram: 'vihan_.131', email: 'shaileshkhatik086@gmail.com', pin: '1234', firebaseUrl: '' };
+    const DEFAULT_SETTINGS = { whatsapp: '9950615757', instagram: 'vihan_.131', email: 'shaileshkhatik086@gmail.com', pin: '1234', firebaseUrl: '', festivalWish: '' };
     const SAMPLE_PRODUCTS = [
       { id: 'p1', name: 'Party Wear Saree', category: 'Sarees', price: 820, desc: 'Rich embroidered festive saree ideal for weddings and celebrations.', imgs: ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=85'], reviews: [{ name: 'Kavita', rating: 5, text: 'Bahut hi sundar fabric aur look hai!' }] },
       { id: 'p2', name: 'Cotton Striped Shirt', category: 'Shirts', price: 320, desc: 'Breathable everyday cotton shirt with tailored casual fit.', imgs: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85'], reviews: [{ name: 'Rohit', rating: 4, text: 'Fitting aur quality dono mast hain.' }] }
     ];
 
     let categories = JSON.parse(localStorage.getItem('sc_cats')) || DEFAULT_CATEGORIES;
-    let settings = JSON.parse(localStorage.getItem('sc_settings')) || DEFAULT_SETTINGS;
+    let settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem('sc_settings')) || {}) };
     let products = (JSON.parse(localStorage.getItem('sc_products')) || SAMPLE_PRODUCTS).map(p => ({ ...p, imgs: p.imgs || (p.img ? [p.img] : []) }));
     let wishlist = JSON.parse(localStorage.getItem('sc_wish')) || [];
     let bag = JSON.parse(localStorage.getItem('sc_bag')) || [];
@@ -262,15 +218,23 @@
         if (Array.isArray(data) && data.length) { products = data.map(p => ({ ...p, imgs: p.imgs || (p.img ? [p.img] : []) })); localStorage.setItem('sc_products', JSON.stringify(products)); renderProducts(); }
         const cRes = await fetch(fbEndpoint('categories'));
         if (cRes.ok) { const cData = await cRes.json(); if (Array.isArray(cData) && cData.length) { categories = cData; localStorage.setItem('sc_cats', JSON.stringify(categories)); renderCats(); } }
+        const fRes = await fetch(fbEndpoint('festivalWish'));
+        if (fRes.ok) { const fData = await fRes.json(); if (typeof fData === 'string') { settings.festivalWish = fData; localStorage.setItem('sc_settings', JSON.stringify(settings)); renderFestivalWish(); } }
         document.getElementById('liveBadge').classList.add('on');
       } catch (e) {}
     }
     async function pushToCloud() {
-      const pUrl = fbEndpoint('products'), cUrl = fbEndpoint('categories'); if (!pUrl) return;
-      try { await fetch(pUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(products) }); await fetch(cUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(categories) }); document.getElementById('liveBadge').classList.add('on'); } catch (e) { showToast('Cloud sync fail'); }
+      const pUrl = fbEndpoint('products'), cUrl = fbEndpoint('categories'), fUrl = fbEndpoint('festivalWish'); if (!pUrl) return;
+      try {
+        await fetch(pUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(products) });
+        await fetch(cUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(categories) });
+        await fetch(fUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings.festivalWish || '') });
+        document.getElementById('liveBadge').classList.add('on');
+      } catch (e) { showToast('Cloud sync fail'); }
     }
     function saveAll(syncCloud = false) { localStorage.setItem('sc_cats', JSON.stringify(categories)); localStorage.setItem('sc_settings', JSON.stringify(settings)); localStorage.setItem('sc_products', JSON.stringify(products)); localStorage.setItem('sc_wish', JSON.stringify(wishlist)); localStorage.setItem('sc_bag', JSON.stringify(bag)); updateCounters(); if (syncCloud) pushToCloud(); }
     function updateCounters() { document.getElementById('wishCount').innerText = wishlist.length; document.getElementById('bagCount').innerText = bag.reduce((s, i) => s + i.qty, 0); }
+    function renderFestivalWish() { const box = document.getElementById('festivalBanner'), txt = document.getElementById('festivalText'), wish = (settings.festivalWish || '').trim(); if (!box || !txt) return; if (wish) { txt.innerText = wish; box.style.display = 'flex'; } else { txt.innerText = ''; box.style.display = 'none'; } }
     function renderCats() { document.getElementById('catBar').innerHTML = categories.map(c => `<button class="cat-chip ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c}';renderCats();renderProducts();">${c}</button>`).join(''); }
     function priceText(p) { return p.price && Number(p.price) > 0 ? `₹${p.price}` : 'Price on Request'; }
 
@@ -320,8 +284,12 @@
       const body = document.getElementById('adminBody');
       if (tab === 'prod') body.innerHTML = `<div class="field"><label>Product Name *</label><input id="npName" placeholder="e.g. Banarasi Saree" /></div><div class="field"><label>Category</label><select id="npCat">${categories.filter(c=>c!=='All').map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><label>Price (Optional)</label><input id="npPrice" type="number" placeholder="e.g. 950" /></div><div class="field"><label>Description</label><textarea id="npDesc" rows="2"></textarea></div><div class="field"><label>Upload Photos (1 se zyada select karein) *</label><input id="npFile" type="file" accept="image/*" multiple /></div><button class="btn gold" style="width:100%;padding:12px;" onclick="addProduct()">Publish Live</button><hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />${products.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;"><span>${p.name} (${(p.imgs||[]).length} pic)</span><button class="btn danger" onclick="products=products.filter(x=>x.id!=='${p.id}');saveAll(true);renderProducts();switchAdminTab('prod');">Delete</button></div>`).join('')}`;
       else if (tab === 'cat') body.innerHTML = `<div class="field"><label>New Category Name</label><input id="ncName" placeholder="e.g. Kurtis" /></div><button class="btn gold" style="width:100%;margin-bottom:12px;padding:11px;" onclick="addCategory()">Add Category</button>${categories.filter(c=>c!=='All').map(c=>`<div style="display:flex;justify-content:space-between;padding:7px 0;font-size:13px;"><span>${c}</span><button class="btn danger" onclick="categories=categories.filter(x=>x!=='${c}');saveAll(true);renderCats();switchAdminTab('cat');">Remove</button></div>`).join('')}`;
+      else if (tab === 'wish') body.innerHTML = `<div class="field"><label>Festival / Store Wish (Optional)</label><textarea id="wishInput" rows="3" placeholder="e.g. Happy New Year! Festive collection live now ✨">${settings.festivalWish || ''}</textarea></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"><button class="pill-btn" onclick="document.getElementById('wishInput').value='✨ Festive Wishes from Shiv Collection — Naye styles live hain!'">Festive</button><button class="pill-btn" onclick="document.getElementById('wishInput').value='🎉 Happy New Year from Shiv Collection, Udaipur!'">New Year</button><button class="pill-btn" onclick="document.getElementById('wishInput').value='🪔 Shubh Deepawali — Special Festive Collection!'">Diwali</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn gold" style="padding:12px;" onclick="saveWishFromAdmin()">Publish Wish</button><button class="btn danger" style="padding:12px;" onclick="clearWishFromAdmin()">Hide / Clear</button></div>`;
       else body.innerHTML = `<div class="field"><label>WhatsApp Number</label><input id="stWa" value="${settings.whatsapp}" /></div><div class="field"><label>Instagram ID</label><input id="stIg" value="${settings.instagram}" /></div><div class="field"><label>Email</label><input id="stEm" value="${settings.email}" /></div><div class="field"><label>Admin PIN</label><input id="stPin" value="${settings.pin}" /></div><div class="field"><label>Firebase RTDB URL</label><input id="stFb" value="${settings.firebaseUrl || ''}" placeholder="https://your-project-default-rtdb.firebaseio.com" /></div><button class="btn gold" style="width:100%;padding:12px;" onclick="saveSettings()">Save & Sync Live</button>`;
     }
+
+    function saveWishFromAdmin() { settings.festivalWish = (document.getElementById('wishInput')?.value || '').trim(); saveAll(true); renderFestivalWish(); showToast(settings.festivalWish ? 'Wish live ho gayi!' : 'Wish hide ho gayi!'); }
+    function clearWishFromAdmin() { settings.festivalWish = ''; saveAll(true); renderFestivalWish(); switchAdminTab('wish'); showToast('Wish hata di gayi!'); }
 
     function addProduct() {
       const name = document.getElementById('npName').value.trim(), category = document.getElementById('npCat').value, price = document.getElementById('npPrice').value.trim(), desc = document.getElementById('npDesc').value.trim(), files = Array.from(document.getElementById('npFile').files || []);
@@ -332,14 +300,13 @@
       });
     }
     function addCategory() { const c = document.getElementById('ncName').value.trim(); if (!c || categories.includes(c)) return; categories.push(c); saveAll(true); renderCats(); switchAdminTab('cat'); }
-    function saveSettings() { settings = { whatsapp: document.getElementById('stWa').value.trim(), instagram: document.getElementById('stIg').value.trim(), email: document.getElementById('stEm').value.trim(), pin: document.getElementById('stPin').value.trim() || '1234', firebaseUrl: document.getElementById('stFb').value.trim() }; saveAll(true); showToast('Settings save ho gayi!'); }
+    function saveSettings() { settings = { ...settings, whatsapp: document.getElementById('stWa').value.trim(), instagram: document.getElementById('stIg').value.trim(), email: document.getElementById('stEm').value.trim(), pin: document.getElementById('stPin').value.trim() || '1234', firebaseUrl: document.getElementById('stFb').value.trim() }; saveAll(true); showToast('Settings save ho gayi!'); }
     function shareStore() { navigator.clipboard?.writeText(window.location.href); showToast('Store link copy ho gaya!'); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function showToast(msg) { const t = document.getElementById('toast'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
 
-    renderCats(); renderProducts(); updateCounters(); pullFromCloud();
+    renderFestivalWish(); renderCats(); renderProducts(); updateCounters(); pullFromCloud();
   </script>
 </body>
 </html>
-
